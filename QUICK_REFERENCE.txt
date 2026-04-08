@@ -1,0 +1,160 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║                      INTO ID - QUICK REFERENCE CARD                    ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+┌─ 🚀 FASTEST START ──────────────────────────────────────────────────────┐
+│ Double-click: run_server.bat                                            │
+│ Or: run_server.ps1                                                      │
+│ Then visit: http://127.0.0.1:8000/                                      │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 🌐 WEB URLS ───────────────────────────────────────────────────────────┐
+│ http://127.0.0.1:8000/                  → Home                          │
+│ http://127.0.0.1:8000/register/         → Register (get random ID)      │
+│ http://127.0.0.1:8000/login/            → Login                         │
+│ http://127.0.0.1:8000/admin-panel/      → Admin (edit/delete users)     │
+│ http://127.0.0.1:8000/members-panel/    → Member Panel (referrals)      │
+│ http://127.0.0.1:8000/admin/            → Django Admin                  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 👥 TEST ACCOUNTS ──────────────────────────────────────────────────────┐
+│ MEMBERS                                                                  │
+│   member1 / Member@123                                                  │
+│   member2 / Member@234                                                  │
+│   member3 / Member@345                                                  │
+│                                                                          │
+│ OPEN USERS                                                              │
+│   openuser1 / Open@123                                                  │
+│   openuser2 / Open@234                                                  │
+│   openuser3 / Open@345                                                  │
+│                                                                          │
+│ ADMIN                                                                   │
+│   Create with: python manage.py createsuperuser                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 💻 MYSQL WORKNENCH ────────────────────────────────────────────────────┐
+│ Connection Details:                                                      │
+│   Host: 127.0.0.1                                                       │
+│   Port: 3306                                                            │
+│   User: appuser                                                         │
+│   Password: StrongPass123!                                              │
+│   Database: test_db                                                     │
+│                                                                          │
+│ View Tables:                                                            │
+│   Schemas → test_db → Tables                                            │
+│   auth_user, main_userprofile, main_membersessionlock                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 📟 MANUAL RUN (COMMAND PROMPT) ───────────────────────────────────────┐
+│ cd c:\Users\hp\OneDrive\Desktop\into_id                                  │
+│ .\.venv\Scripts\activate.bat                                            │
+│ python manage.py runserver --noreload                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 📟 MANUAL RUN (POWERSHELL) ──────────────────────────────────────────┐
+│ cd c:\Users\hp\OneDrive\Desktop\into_id                                  │
+│ & .\.venv\Scripts\Activate.ps1                                          │
+│ python manage.py runserver --noreload                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 🗄️ MYSQL CLI ──────────────────────────────────────────────────────────┐
+│ Connect:                                                                 │
+│   mysql -u appuser -p -h 127.0.0.1                                      │
+│   Password: StrongPass123!                                              │
+│                                                                          │
+│ Query Users:                                                            │
+│   USE test_db;                                                          │
+│   SELECT username, email FROM auth_user;                                │
+│                                                                          │
+│ Query Profiles:                                                         │
+│   SELECT u.username, p.intro_id, p.role                                 │
+│   FROM main_userprofile p                                               │
+│   LEFT JOIN auth_user u ON p.user_id = u.id;                            │
+│                                                                          │
+│ Query Referrals:                                                        │
+│   SELECT u.username, p.intro_id, r.username as sponsor                  │
+│   FROM main_userprofile p                                               │
+│   LEFT JOIN auth_user u ON p.user_id = u.id                             │
+│   LEFT JOIN main_userprofile sp ON p.referred_by_id = sp.user_id        │
+│   LEFT JOIN auth_user r ON sp.user_id = r.id;                           │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 🗄️ DATABASES TABLES (13 TOTAL) ────────────────────────────────────────┐
+│ auth_user                    → User accounts                            │
+│ main_userprofile             → Profiles with intro_id                   │
+│ main_membersessionlock       → Active sessions                          │
+│ auth_group                   → User groups                              │
+│ auth_permission              → Permissions                              │
+│ auth_user_groups             → User-group mapping                       │
+│ auth_user_user_permissions   → User-permission mapping                  │
+│ auth_group_permissions       → Group-permission mapping                 │
+│ django_content_type          → Content types                            │
+│ django_admin_log             → Admin logs                               │
+│ django_session               → Sessions                                 │
+│ django_migrations            → Migrations history                       │
+│ admin_control_data           → Legacy table                             │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 🔧 USEFUL COMMANDS ────────────────────────────────────────────────────┐
+│ Check system:                                                            │
+│   python manage.py check                                                │
+│                                                                          │
+│ Create superuser:                                                       │
+│   python manage.py createsuperuser                                      │
+│                                                                          │
+│ Show URLs:                                                              │
+│   python manage.py show_urls                                            │
+│                                                                          │
+│ Interactive shell:                                                      │
+│   python manage.py shell                                                │
+│                                                                          │
+│ Backup database:                                                        │
+│   python manage.py dumpdata > backup.json                               │
+│                                                                          │
+│ Restore database:                                                       │
+│   python manage.py loaddata backup.json                                 │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 📁 DOCUMENTATION FILES ────────────────────────────────────────────────┐
+│ RUN_COMMANDS.md          → This quick reference                         │
+│ README_QUICK_START.md    → Complete setup guide                         │
+│ SETUP_COMMANDS.md        → Detailed commands & help                     │
+│ SQL_QUERIES.sql          → Database query examples                      │
+│ DEPLOYMENT_COMPLETE.md   → Final deployment status                      │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ 🆘 TROUBLESHOOTING ────────────────────────────────────────────────────┐
+│ Server won't start?                                                     │
+│   → Check if port 8000 in use: netstat -ano | findstr :8000             │
+│   → Use different port: python manage.py runserver 8001                 │
+│                                                                          │
+│ MySQL won't connect?                                                    │
+│   → Start MySQL: net start MySQL80                                      │
+│   → Check permissions: verify appuser exists in MySQL                   │
+│                                                                          │
+│ Database doesn't exist?                                                 │
+│   → Create with:                                                        │
+│     CREATE DATABASE test_db;                                            │
+│     GRANT ALL ON test_db.* TO 'appuser'@'127.0.0.1';                    │
+│                                                                          │
+│ ModuleNotFoundError?                                                    │
+│   → Install: pip install -r requirements.txt                            │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─ ✨ KEY FEATURES ───────────────────────────────────────────────────────┐
+│ ✓ User registration with random intro_id                                │
+│ ✓ Referral/affiliate system with chain tracking                         │
+│ ✓ Admin panel: Edit/Delete users                                        │
+│ ✓ Member panel: View referrals & copy links                             │
+│ ✓ MySQL integration with 13 tables                                      │
+│ ✓ Session locking for member accounts                                   │
+│ ✓ Secure password hashing                                               │
+│ ✓ CSRF protection on all forms                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+Status: ✅ READY TO RUN
+Version: Django 3.1 | Python 3.11 | MySQL
+Last Updated: March 27, 2026
+
+NEXT STEP: Double-click run_server.bat or run_server.ps1

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.sqlite3
+
+# Virtual environments / local packages
+.venv/
+.venv_fixed/
+.python_packages/
+env/
+venv/
+
+# Editor
+.vscode/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Logs / temp
+*.log
+runserver_smoke.err
+runserver_smoke.out
+
+# Env / cache
+.env
+.env.*
+.eslintcache
+~$*.docx
+
+# OS
+.DS_Store

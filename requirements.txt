@@ -1,0 +1,7 @@
+Django==3.2.13
+mysqlclient==2.2.4
+python-dotenv==1.0.0
+gunicorn==21.2.0
+# Additional if needed:
+# djangorestframework==3.14.0
+# django-cors-headers==4.3.1

@@ -1,0 +1,221 @@
+# RUN COMMANDS - Complete Reference
+
+## COMPLETE SETUP & RUN SEQUENCE
+
+Copy and paste these commands in order:
+
+```bash
+# Step 1: Navigate to project
+cd "c:\Users\hp\OneDrive\Desktop\into_id"
+
+# Step 2: Activate virtual environment (Windows PowerShell)
+.\.venv\Scripts\activate.ps1
+
+# Step 3: Install dependencies (if first time)
+pip install django mysqlclient
+
+# Step 4: Run migrations
+python manage.py migrate
+
+# Step 5: Run development server
+python manage.py runserver
+```
+
+---
+
+## AFTER SERVER IS RUNNING
+
+**Open in browser**:
+```
+http://127.0.0.1:8000/
+```
+
+**Login to admin dashboard**:
+- URL: http://127.0.0.1:8000/auth/login
+- Username: `admin`
+- Password: `Admin@123`
+
+**Access dashboard**:
+- URL: http://127.0.0.1:8000/admin-panel
+
+---
+
+## ALTERNATIVE: Windows CMD (Instead of PowerShell)
+
+```cmd
+cd "c:\Users\hp\OneDrive\Desktop\into_id"
+.venv\Scripts\activate.bat
+pip install django mysqlclient
+python manage.py migrate
+python manage.py runserver
+```
+
+---
+
+## STOPPING THE SERVER
+
+In the terminal where server is running, press:
+```
+Ctrl + C
+```
+
+---
+
+## COMMON ISSUES & FIXES
+
+### Issue: "Port 8000 already in use"
+```bash
+python manage.py runserver 8001
+# Then access at http://127.0.0.1:8001/
+```
+
+### Issue: "ModuleNotFoundError: No module named 'django'"
+```bash
+pip install django
+```
+
+### Issue: "Database connection error"
+- Check MySQL is running
+- Update credentials in `website/settings.py`
+
+### Issue: "No such table"
+```bash
+python manage.py migrate
+```
+
+---
+
+## DEMO ACCOUNTS FOR TESTING
+
+### Admin Account
+```
+Username: admin
+Password: Admin@123
+```
+
+### Member Accounts
+```
+Username: member1    Password: Member@123
+Username: member2    Password: Member@234
+Username: member3    Password: Member@345
+Username: member4    Password: Member@456
+Username: member5    Password: Member@567
+```
+
+### Open User Accounts
+```
+Username: openuser1  Password: Open@123
+Username: openuser2  Password: Open@234
+Username: openuser3  Password: Open@345
+Username: openuser4  Password: Open@456
+Username: openuser5  Password: Open@567
+```
+
+---
+
+## FEATURES IN ADMIN PANEL (Dashboard)
+
+✅ User Data table with columns:
+- S.no, Name, User_id, Mobile, Email, Password, Registration_date_time, Actions
+
+✅ Column Filtering:
+- Type in filter boxes above each column
+- Real-time search across all columns
+
+✅ Sorting:
+- Click column header to sort
+- Default: Ascending by S.no
+
+✅ Pagination:
+- 25 entries per page
+- Navigate with pagination controls
+
+✅ Actions:
+- Edit user details
+- Delete user account
+- Logout button
+
+---
+
+## DATABASE CONFIGURATION
+
+File: `website/settings.py`
+
+Current config:
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'test_db',
+        'USER': 'appuser',
+        'PASSWORD': 'StrongPass123!',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+    }
+}
+```
+
+Update these values if your database is different.
+
+---
+
+## MODIFIED FILES
+
+These files were changed to implement your requirements:
+
+1. **main/templates/main/tailpanel_base.html**
+   - Removed logo and branding
+   - Changed "Admin Dashboard" to "Dashboard"
+   - Hid "Backend Data Records"
+   - Updated CSS for full-screen layout
+   - Added column filtering
+
+2. **main/templates/main/admin_panel.html**
+   - Removed Dashboard Overview
+   - Removed statistics cards
+   - Removed charts
+   - Kept only User Data table
+
+---
+
+## VERIFICATION CHECKLIST
+
+After running the server, verify:
+
+- [ ] Logo not visible in sidebar
+- [ ] "Dashboard" shows in menu (not "Admin Dashboard")
+- [ ] Backend Data Records not visible in sidebar
+- [ ] Admin panel shows only User Data table
+- [ ] Table has 8 columns (S.no, Name, User_id, Mobile, Email, Password, Registration_date_time, Actions)
+- [ ] Filter boxes appear above each column
+- [ ] Table is sortable by clicking column headers
+- [ ] Pagination works (25 entries per page)
+- [ ] Edit and Delete buttons work
+- [ ] Scrollbars only appear on the table
+
+---
+
+## PRODUCTION DEPLOYMENT
+
+Before deploying to production:
+
+1. Set `DEBUG = False` in `website/settings.py`
+2. Update `ALLOWED_HOSTS` in `website/settings.py`
+3. Use a production database (not SQLite)
+4. Set up HTTPS/SSL certificates
+5. Collect static files: `python manage.py collectstatic`
+6. Use a production WSGI server (Gunicorn, uWSGI)
+
+---
+
+## SUPPORT & DOCUMENTATION
+
+Additional guides created:
+- `ADMIN_PANEL_CHANGES.md` - Detailed modification guide
+- `QUICK_START.md` - Quick reference
+- `IMPLEMENTATION_SUMMARY.md` - Complete summary
+
+---
+
+**Last Updated**: March 28, 2026
+**Status**: ✅ Ready to Use
